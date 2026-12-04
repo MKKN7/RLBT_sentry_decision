@@ -1,0 +1,18 @@
+{
+  "scenario_id": "alpharm_role_balanced_v2",
+  "development_revision": 2,
+  "observation_semantics": "unchanged_alpharm_task_state148_candidates16x16_mask16",
+  "support_modes": ["anchors", "balanced", "base_guards"],
+  "default_support_mode": "anchors",
+  "anchor_candidates": [5, 7],
+  "support_retreat_hp_fraction": 0.4,
+  "physics_rules_rewards": "unchanged_frozen_ONNX_and_upstream_team_reward",
+  "opponent_styles": ["pretrained", "capture", "defense", "resupply", "pursuit"],
+  "pretrained_opponent_note": "Original pretrained enemy only; own two teammates use fixed skills, explicitly a stronger asymmetric opponent pool.",
+  "scripted_opponent_note": "Mirrored same-role fixed navigation/combat skills for both teams.",
+  "base_guards_note": "Each scripted side keeps support indices 0 and 1 at their original distinct spawn slots using zero translation candidate 0; unchanged fixed combat/aim/fire/heat/respawn/heal remain active. Frontline index 2 retains inherited scripted style. A pretrained enemy remains the original complete pretrained team.",
+  "support_candidate_zero_semantics": "Zero translation for support navigation; learner candidate 0 continues its current task.",
+  "learner_outputs": ["task_candidate_id"],
+  "real_nav2_in_loop": false,
+  "official_UL_UC_training": false
+}

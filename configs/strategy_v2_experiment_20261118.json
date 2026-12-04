@@ -1,0 +1,102 @@
+{
+  "registration_date": "2026-11-18",
+  "registered_at": "2026-11-18T02:46:44.534444+00:00",
+  "scenario_id": "alpharm_role_balanced_temporal_v2",
+  "environment_scenario_id": "alpharm_role_balanced_v2",
+  "development_revision": 2,
+  "support_mode": "base_guards",
+  "development_gate_run": "runs/strategy_v2_base_guards_dev_20261118",
+  "development_gate_sha256": "be536619d03ba32500d6ab353d5e9c4ef90315e747332c10a2e6dbddc291ebab",
+  "scene_config_sha256": "ec0d3cb801a6d08e9163499e2759b59a50ccef65f33bfdb0d5109e030dafd6a2",
+  "memory_variants": [
+    "mlp",
+    "gru"
+  ],
+  "training_seeds": [
+    1701,
+    1709
+  ],
+  "minimum_decisions_per_run": 8192,
+  "finish_final_episode": true,
+  "episodes_per_update": 4,
+  "epochs": 4,
+  "gamma_per_second": 0.997,
+  "lambda_per_second": 0.995,
+  "learning_rate": 0.001,
+  "entropy_coefficient": 0.001,
+  "hidden_size": 64,
+  "episode_max_decisions": 400,
+  "train_styles": [
+    "capture",
+    "resupply",
+    "pretrained"
+  ],
+  "test_seeds": [
+    73001,
+    73002
+  ],
+  "test_styles": [
+    "pretrained",
+    "pursuit"
+  ],
+  "test_sides": [
+    0,
+    1
+  ],
+  "test_policies": [
+    "continue_only",
+    "fixed_center",
+    "bt_reactive",
+    "bt_memory",
+    "mlp_s1701",
+    "mlp_s1709",
+    "gru_s1701",
+    "gru_s1701_reset",
+    "gru_s1709",
+    "gru_s1709_reset"
+  ],
+  "BC_labels": 0,
+  "historical_model_initialization": false,
+  "checkpoint_selection": "fixed_final_no_test_selection",
+  "training_reward_profile": "upstream",
+  "full_sequence_BPTT": true,
+  "CPU_threads": 2,
+  "CUDA_VISIBLE_DEVICES": "",
+  "real_nav2_in_loop": false,
+  "official_UL_UC_training": false,
+  "shared_economy_simulated": false,
+  "official_observation_legality_claimed": false,
+  "RL_permissions_expanded": false,
+  "run_suffix": "20261118",
+  "limits": [
+    "Role-balanced simplified alphaRM strategic pilot, no actual Nav2 or official UL/UC.",
+    "Pretrained opponent uses entire pretrained enemy team against two fixed own supports.",
+    "Only two training and two independent test seeds; no convergence claim.",
+    "MLP and GRU capacities differ; frozen hidden-reset contrast is diagnostic, not proof of global planning."
+  ],
+  "implementation_sha256": {
+    "rl_bt/strategy_scenarios.py": "49c09eddb8a5b72327d9419c200bb340a6015ffbacde03cf9340dddd786935e0",
+    "configs/strategy_scenarios_v2.json": "ec0d3cb801a6d08e9163499e2759b59a50ccef65f33bfdb0d5109e030dafd6a2",
+    "rl_bt/temporal_policy.py": "c2e0e38ebf901886fb2465b7a414c564adf2749ec449ee61bc03da82d97533d4",
+    "rl_bt/alpharm_task_env.py": "ed77f2f432388593f6eefd914338f887823e317773d85ba5b17c93aaf9ae3221",
+    "rl_bt/geometry.py": "8ba0448a8ef43235c79653e6c5a58f17cded6a9b089107284c90d5b7bde0bfbb",
+    "rl_bt/rewards.py": "a7ab15578289ae450cf1c41ecff422d1af5ccd0c14015aa3a640cdbe0c71dbe4",
+    "rl_bt/reward_components.py": "0c949af5b0102fc87901060577286bc62e75877e328f6ce4d9b34be0570ec882",
+    "rl_bt/contracts.py": "1b9bef4da0347bf5c52d62b8dff7c039c84327d19add973a3fd5e9d675c1c95e",
+    "scripts/probe_alpharm_onnx.py": "7f1ec03c089ce7646e3bcbb680f7b3936d8d897d872b596f3c9c4ece9f877073",
+    "scripts/train_temporal_phase.py": "b30b388a94d3cb58ab26ea6c83930752a0b3546e463e3614446056e9d738640e",
+    "data/references/alpharm_jax_review_manifest.json": "a5cd50e90e3f8093af27085b0999b30cb1a31012bdeeb03409fb48bf6142c04c",
+    "scripts/train_strategy_v2.py": "fd461bca75790955dddbe7f1b2aa13c8efc7f2feed167565e30a902b7ca068dd",
+    "data/references/alpharm_jax_review/upstream/demo/web/actor.onnx": "9ce30cfbe0cf3e83de90f9126200e3a9c173d8281a8835a3038d4b8656e06382",
+    "data/references/alpharm_jax_review/upstream/demo/web/env_step.onnx": "78d23fcaaef285d0fd8c2de0d66a29dde33c552656925a9b21d6da621cc7fd8c",
+    "data/references/alpharm_jax_review/upstream/demo/web/fixture.json": "b4882aacbbd72991077c7203ceeca6d3e89f25b486fdacde9241b3e7afed454f",
+    "data/references/alpharm_jax_review/upstream/jaxmarl/environments/rm/config.py": "3fedcd44e5cec0d3429b7ebfb367e2acab9c5b18abcec978eaae559ebfbf8fe6",
+    "scripts/run_strategy_v2_experiment.py": "284dab689618137626362fd7bf4d225413b9ad24dd38500ab5239854fee7a627",
+    "scripts/evaluate_strategy_v2.py": "684d5463523552acae6c265ed6293d199c0e69ff340a5689aac11a9c93f3f0c2",
+    "scripts/report_strategy_v2.py": "4a42bff91eade021a7222f8ad1aba5fabfa60979d432b5af9131a259c9272f80",
+    "scripts/evaluate_temporal_phase.py": "6adefdbcb3718bd79058681639b86a17d28bbf498e8ff4465b64bb3aa88305a6",
+    "scripts/audit_temporal_policy_leverage.py": "58a5a22fd5255f63449deb1dc79f682d28620b794981856bfa97e7d73fd2eddb",
+    "rl_bt/temporal_baselines.py": "dfbb5b4b0effb9c02e441ba59669425f821acbd3fd805b4b8a65a022040a82a7",
+    "scripts/probe_strategy_scenarios.py": "a3e1d07dd6fd625d87f3afe6a7827459a753fc0b14838bff8b949219e6e2884d"
+  }
+}
