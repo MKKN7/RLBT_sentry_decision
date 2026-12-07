@@ -84,3 +84,19 @@ def test_profile_robot_source_and_monotonic_time_checks():
         ingest(cache, 0x0002, b"\x01", received=.9, sampled=.8)
     with pytest.raises(ValueError, match="follow"):
         cache.snapshot(now_s=.9, max_sample_age_s={})
+
+
+@pytest.mark.parametrize("own,foreign", [(7, 107), (107, 7)])
+def test_only_bound_robot_status_can_update_hp_or_extend_its_lifetime(own, foreign):
+    cache = ULPublicObservationCache(own_robot_id=own)
+    status = lambda robot, hp: struct.pack("<BB5HfB", robot, 1, hp, 400, 0, 0, 100, 25., 7)
+    with pytest.raises(ValueError, match="Bind"):
+        ingest(ULPublicObservationCache(), 0x0201, status(own, 310))
+    assert ingest(cache, 0x0201, status(own, 310)) == "stored"
+    with pytest.raises(ValueError, match="does not match"):
+        ingest(cache, 0x0201, status(foreign, 200), received=1.2, sampled=1.2)
+    packet = cache.snapshot(now_s=1.2, max_sample_age_s={0x0201: .2})[0x0201]
+    assert packet.reason == "source_sample_stale" and packet.fields == {}
+    ingest(cache, 0x0201, status(own, 300), received=1.3, sampled=1.3)
+    packet = cache.snapshot(now_s=1.3, max_sample_age_s={0x0201: .2})[0x0201]
+    assert packet.fields["own_hp"] == 300 and packet.fields["own_robot_id"] == own

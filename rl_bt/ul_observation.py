@@ -75,10 +75,14 @@ class ULPublicObservationCache:
     Wire sequence is metadata only: it is an 8-bit global frame counter, not a
     per-command monotonic timestamp. A later received old sample cannot overwrite
     a newer sample. No implicit age threshold or transport-delay bound is added.
-    Create a new instance at the match/session boundary. Packets have independent
+    Create a new instance at the match/session boundary. Bind the intended
+    robot before ingesting 0x0201. Packets have independent
     validity; the caller still requires a valid UL game-status before acting.
     """
-    def __init__(self):
+    def __init__(self, *, own_robot_id=None):
+        if own_robot_id is not None and (type(own_robot_id) is not int or own_robot_id not in (7, 107)):
+            raise ValueError("Expected an explicit own sentry robot ID")
+        self._own_robot_id = own_robot_id
         self._packets: dict[int, _Stored] = {}
         self._now = 0.
 
@@ -97,8 +101,13 @@ class ULPublicObservationCache:
         value = decode_payload(command_id, verified_payload, byte_order=byte_order)
         if command_id == 0x0001 and value.game_type != 4:
             raise ValueError("UL 3v3 observations require game_type 4")
-        if command_id == 0x0201 and value.robot_id not in (7, 107):
-            raise ValueError("Own robot-status payload must belong to a sentry")
+        if command_id == 0x0201:
+            if value.robot_id not in (7, 107):
+                raise ValueError("Own robot-status payload must belong to a sentry")
+            if self._own_robot_id is None:
+                raise ValueError("Bind the own sentry robot ID before ingesting robot status")
+            if value.robot_id != self._own_robot_id:
+                raise ValueError("Robot-status payload does not match the session's own sentry")
         self._now = received
         previous = self._packets.get(command_id)
         if previous is not None and previous.sampled_at_s is not None:

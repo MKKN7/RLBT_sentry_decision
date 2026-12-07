@@ -1,0 +1,53 @@
+{
+  "schema": "uc_mission_proxy_v3",
+  "scope": "UC offline task intent and simulated posture only; no actuation or weapon interface",
+  "heal_enter_fraction": 0.30,
+  "heal_exit_fraction": 0.70,
+  "sample_ttl_s": 2,
+  "risk_dwell_ticks": 8,
+  "development_damage_hp_per_s": [6, 12, 20],
+  "threshold_status": "engineering settings, not rule requirements",
+  "healing_status": "existing UC rule helper; synthetic arrival plus 4-second dock confirmation; 2-second proxy settlements",
+  "observation_status": "sampled synthetic local HP, site risk cue, teammate request and route status; no future regimes",
+  "effects_status": "fixed abstract site effects; not a calibrated combat/aim/armor/shield simulator",
+  "excluded": ["purchase", "aim", "fire", "enemy lock", "cmd_vel", "real spin control", "respawn", "official timeout adjudication"],
+  "reward": {
+    "outpost_fraction": 2,
+    "enemy_base_fraction": 6,
+    "own_base_loss_fraction": -8,
+    "self_hp_loss_fraction": -0.35,
+    "task_switch": -0.008,
+    "spin_per_step": -0.004,
+    "single_request_completion": 0.08,
+    "enemy_base_terminal": 3,
+    "early_terminal_max": 2,
+    "own_base_terminal": -5
+  },
+  "training": {
+    "seeds": [91021, 91023, 91029],
+    "bc_batches": 1500,
+    "bc_batch_size": 1024,
+    "ppo_rounds": 150,
+    "lanes": 64,
+    "ppo_epochs": 3,
+    "minibatch": 2048,
+    "lr": 0.0001,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "clip": 0.1,
+    "entropy": 0.003,
+    "teacher_auxiliary": 0.02
+  },
+  "acceptance": {
+    "predeclared_before_final": true,
+    "base_return_ci_lower_above_zero_all_conditions": true,
+    "no_seed_return_regression": true,
+    "zero_gate_and_remote_healing_errors": true,
+    "opening_front_fraction_min": 0.95,
+    "post_outpost_reselection_fraction_min": 0.95,
+    "observed_hit_spin_fraction_min": 0.8,
+    "quiet_spin_off_fraction_min": 0.8,
+    "recovery_exit_reselection_fraction_min": 0.95,
+    "note": "course-only gates; never imply match win rate or deployment readiness"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "uc_waypoint_admission_v1",
+  "reason": "User explicitly allows a few to around ten additional ending seconds; no prior final outcomes were evaluated",
+  "allowed_extra_restricted_end_seconds": 10,
+  "predicted_time_tolerance": 0.023809523809523808,
+  "terminal_drop_diagnostic_tiers": [0, 0.01, 0.02],
+  "default_terminal_drop_limit": 0,
+  "selection": "maximum development balanced objective under the chosen ending and terminal limits",
+  "final_primary": "paired normalized equal base/control CI lower > 0 in normal and stress",
+  "final_secondary": "ending mean <= BT + 10s; terminal drop within user-selected tolerance; no illegal dispatch",
+  "new_training": false,
+  "final_reselection": false
+}

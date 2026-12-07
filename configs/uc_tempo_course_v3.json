@@ -1,0 +1,70 @@
+{
+  "schema": "uc_tempo_proxy_v3",
+  "scope": "UC offline task intent; fixed abstract effects, no weapon or motor interface",
+  "heal_enter_fraction": 0.3,
+  "heal_exit_fraction": 0.7,
+  "sample_ttl_s": 2,
+  "risk_dwell_ticks": 8,
+  "development_damage_hp_per_s": [
+    20,
+    25,
+    30
+  ],
+  "eta_noise_fraction": 0.12,
+  "risk_detection_miss_fraction": 0.12,
+  "execution_delay_choices_s": [
+    0,
+    2,
+    4
+  ],
+  "base_effect_gate": "after observed outpost loss; no arbitrary 200s wait; simplified control-change proxy, not full rebuilding rules",
+  "reward": {
+    "base_difference_progress": 8,
+    "control_difference_progress": 8,
+    "control_scale": 420,
+    "outpost_fraction": 0.5,
+    "self_hp_loss_fraction": -0.05,
+    "task_switch": -0.003,
+    "spin_per_step": -0.001,
+    "request_completion": 0,
+    "elapsed_second": -0.002,
+    "base_terminal_win": 20,
+    "base_terminal_loss": -20,
+    "early_win_max": 4
+  },
+  "training": {
+    "seeds": [
+      93011,
+      93013,
+      93019
+    ],
+    "bc_batches": 3000,
+    "bc_batch_size": 1024,
+    "ppo_rounds": 100,
+    "lanes": 64,
+    "ppo_epochs": 3,
+    "minibatch": 2048,
+    "lr": 0.0001,
+    "gamma": 0.999,
+    "gae_lambda": 0.98,
+    "clip": 0.1,
+    "entropy": 0.004,
+    "teacher_auxiliary": 0.05,
+    "ppo_reward_scale": 10
+  },
+  "checkpoint_selection": "dev: enemy-base termination fraction, then mean normalized base/control average, then shorter restricted mean time to enemy-base termination; reward never selects",
+  "final_gates": {
+    "base_difference_ci_lower_positive": true,
+    "enemy_base_termination_ci_lower_positive": true,
+    "no_seed_base_difference_regression": true,
+    "no_gate_errors": true
+  },
+  "limitations": [
+    "no real combat model",
+    "no full outpost rebuilding",
+    "control is a small synthetic paired-site proxy",
+    "no actual PointLIO Nav2 MPPI loop",
+    "no independent opponent agents",
+    "no standard XML runtime"
+  ]
+}

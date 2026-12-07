@@ -1,0 +1,59 @@
+{
+  "schema": "uc_signal_deployment_contract_v1",
+  "policy_input_schema": "uc_signal_observation_v1",
+  "state_dimensions": 55,
+  "candidate_count": 9,
+  "candidate_dimensions": 33,
+  "deployment_mode": "shadow_only",
+  "dispatch_enabled": false,
+  "radar_forwarding_format": "not_yet_defined_by_team",
+  "byte_order": "requires_capture_validation",
+  "field_to_map_transform": null,
+  "topic_or_port": null,
+  "custom_content_id": null,
+  "main_ttl_s": 2,
+  "own_buff_ttl_s": 2,
+  "radar_wireless_ttl_s": 1.5,
+  "ttl_status": "engineering_configuration_not_measured_link_statistics",
+  "bindings": {
+    "referee_hp_and_structures": "unverified",
+    "referee_control": "unverified",
+    "bt_candidate_version_and_mask": "unverified",
+    "navigation_pose_eta_and_arrival": "unverified",
+    "received_risk_cue_with_age": "unverified",
+    "task_and_pending_intent_state": "unverified",
+    "equipment_capability_calibration": "unverified",
+    "uc_static_map_registration": "unverified",
+    "candidate_semantics_and_version": "unverified",
+    "teammate_coverage_with_age": "unverified",
+    "own_outpost_received_hp": "unverified",
+    "explicit_attack_preference": "configured_but_behaviour_not_accepted",
+    "own_buff_source_and_clock": "unverified",
+    "radar_forwarding_and_clock": "unverified",
+    "referee_field_to_map_transform": "unverified",
+    "independent_main_source_times": "unverified"
+  },
+  "known_proxy_only_features": [
+    "capability",
+    "control_degree_normalization_420",
+    "station_risk_and_teammate_coverage",
+    "static_route_eta",
+    "post_outpost_base_exposure_proxy",
+    "simulated_spin_and_execution_due"
+  ],
+  "missing_sampling_time_policy": "invalid_until_reconciled_age_bound_is_verified; never_substitute_decode_or_receive_time",
+  "if_transport_0301": {
+    "maximum_content_bytes": 112,
+    "maximum_command_uplink_hz": 30,
+    "receiver_base_bytes_per_1000ms": 5120,
+    "bandwidth_plan_validated": false
+  },
+  "release_evidence": {
+    "real_referee_radar_recording": false,
+    "clock_alignment": false,
+    "map_registration": false,
+    "real_feature_semantics_and_distribution": false,
+    "xml_bt_and_nav2_receipts": false,
+    "nuc_tensor_and_latency_parity": false
+  }
+}

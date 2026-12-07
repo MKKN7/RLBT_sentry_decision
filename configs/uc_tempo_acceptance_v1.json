@@ -1,0 +1,11 @@
+{
+  "schema": "uc_tempo_equal_weight_acceptance_v1",
+  "priority_source": "latest user update: control and base HP difference equally important",
+  "registered_before_new_final_evaluation": true,
+  "primary_gate": "paired balanced normalized base/control objective CI lower > 0",
+  "early_end_gate": "paired enemy base termination fraction CI lower > 0",
+  "seed_gate": "no selected model seed has negative mean balanced objective delta",
+  "hard_gate": "zero illegal dispatch and remote healing errors",
+  "all_reported_metrics": ["base HP difference", "control difference", "termination fraction", "own base loss", "restricted mean time to termination", "task switches", "deadline losses"],
+  "note": "supersedes old base-only descriptive key in the training config; no weights or training parameters changed"
+}

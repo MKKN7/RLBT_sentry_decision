@@ -1,0 +1,45 @@
+{
+  "schema": "uc_tempo_observation_v1",
+  "mode": "shadow_only",
+  "dispatch_enabled": false,
+  "bindings": {
+    "referee_hp_and_structures": "unverified",
+    "referee_control": "unverified",
+    "bt_candidate_version_and_mask": "unverified",
+    "navigation_pose_eta_and_arrival": "unverified",
+    "received_risk_cue_with_age": "unverified",
+    "task_and_pending_intent_state": "unverified",
+    "equipment_capability_calibration": "unverified"
+  },
+  "sources": {
+    "hp": "本机裁判HP，绑定本机robot_id；不能采用其他机器人HP",
+    "outpost_hp": "敌前哨裁判状态，先核实2027阵地归属和重建语义",
+    "enemy_base_hp": "敌基地裁判公开状态，附采集/接收时刻",
+    "own_base_hp": "己基地裁判公开状态，附采集/接收时刻",
+    "own_control": "己方裁判控制度；当前课程为小型代理，量纲420，不等同完整正式控制度分布",
+    "enemy_control": "对方裁判控制度；需与己方相同来源和更新时刻",
+    "base_exposed": "基地防御/阵地控制的权威状态；不能用比赛过了200秒推断",
+    "risk": "自瞄/雷达/感知给出的已接收风险估计，不使用仿真真实敌人位置",
+    "cue_valid": "每候选风险观测是否存在且有效",
+    "cue_age_s": "每候选风险观测采集年龄，缺报不刷新",
+    "eta_s": "Nav2/候选路径服务提供的剩余ETA；当前训练用栅格时间代理，未完成实测校准",
+    "remaining_s": "当前导航承诺的ETA/反馈，非目标欧氏距离推断",
+    "dock_s": "指定己方补给点到达与激活确认的时长；到点不等于已回血",
+    "latch": "BT维护的低血回补迟滞锁存",
+    "request": "经过来源/时效/合法性检查的队友支援请求",
+    "mask": "BT生成的合法候选mask；需要稳定candidate_id和candidate_version",
+    "pending": "决策执行链维护的待执行任务，非网络隐藏状态",
+    "pending_due_s": "课程中的执行延迟代理；线上应由异步接收状态和实际回执替代",
+    "capability": "课程内固定站点作用幅值，当前无已校准实车来源，因此阻止正式派发",
+    "spin": "模拟姿态意图的已执行状态；当前不是底盘角速度或裁判姿态枚举"
+  },
+  "release_requirements": [
+    "逐来源robot/session/map/frame身份核对",
+    "采集和接收时钟对齐，每来源TTL和乱序处理",
+    "真实观测录包与共享encoder逐字段对照",
+    "真实Nav2 ETA/取消终态/停止反馈适配",
+    "能力幅值与控制度归一化匹配训练分布",
+    "NUC整链路p95/p99耗时",
+    "闭环收益和回退验证"
+  ]
+}

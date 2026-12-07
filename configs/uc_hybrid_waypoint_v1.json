@@ -1,0 +1,12 @@
+{
+  "schema": "uc_hybrid_waypoint_v1",
+  "scope": "RL chooses next legal waypoint; BT owns recovery, legality, execution and fallback",
+  "minimum_commitment_s": 4,
+  "periodic_reconsider_s": 6,
+  "risk_change_trigger": 0.25,
+  "trigger_events": ["startup", "arrival", "goal_invalidated", "outpost_changed", "request_changed", "recovery_released", "risk_changed", "periodic"],
+  "posture_owner": "BT for this waypoint-only ablation",
+  "deployment_mode": "shadow_only",
+  "evaluation": "development only; frozen old/new final sets and TDT not opened",
+  "selection_gates": "not trained or fitted; declared execution cadence, not a reward/value confidence gate"
+}
